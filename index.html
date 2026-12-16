@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TheoloPin — Theology & Biblical Geo-Guesser</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: #0b132b;
+      color: #f8fafc;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left));
+      background: #1c2541;
+      border-bottom: 1px solid #3a506b;
+      z-index: 1000;
+      max-height: 44dvh;
+      overflow-y: auto;
+    }
+    .clue-box { max-width: 720px; min-width: 0; flex: 1; }
+    .badge {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 2px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.2); color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4); display: inline-block;
+    }
+    .round-text { font-size: 12px; color: #94a3b8; font-weight: 600; margin-left: 6px; }
+    h2 { font-size: 16.5px; font-weight: 700; color: #ffffff; margin-top: 4px; line-height: 1.25; }
+    #question-text { font-size: 13px; color: #cbd5e1; margin-top: 3px; line-height: 1.4; }
+    #hint-text { font-size: 12px; color: #fbbf24; font-style: italic; margin-top: 5px; display: none; line-height: 1.35; }
+
+    .controls { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: 0.15s;
+      touch-action: manipulation;
+    }
+    .hud-btn {
+      background: #3a506b;
+      color: #f8fafc;
+      padding: 9px 12px;
+      font-size: 12px;
+      min-height: 38px;
+      white-space: nowrap;
+    }
+    .hud-btn:hover:not(:disabled) { background: #4c6687; }
+    .hud-btn:disabled { opacity: 0.45; cursor: default; }
+
+    .score-box {
+      background: #0b132b; border: 1px solid #3a506b; border-radius: 10px;
+      padding: 5
